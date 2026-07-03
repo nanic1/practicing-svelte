@@ -1,23 +1,21 @@
-<script>
-    let price = 100
+<script lang="ts">
+    let isLoading = $state(true)
 
-    let isLoggedIn = $state(false);
-
-    function logout(){
-        isLoggedIn = !isLoggedIn;
-    }
+    setTimeout(()=>{
+        isLoading=false;
+    }, 4000);
 </script>
 
 <div class="flex justify-center items-center h-screen">
     <div class="text-center">
-        <p>Discounted price: {price * 0.9}</p>
-        
-        <button
-        class="px-4 py-2 bg-green-700 text-white rounded"
-        onclick={logout}
-        >Toggle</button>
+        {#if isLoading == true}
+            <p>Loading Data</p>
+        {/if}
 
-        <p>{isLoggedIn ? "Welcome back!": "Please login."}</p>
+        {#if isLoading == false}
+            <h1>Data loaded</h1>
+            <p>Your content is loaded.</p>
+        {/if}
     </div>
 </div>
 
